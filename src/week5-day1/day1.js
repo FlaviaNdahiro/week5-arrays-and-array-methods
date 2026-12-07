@@ -126,3 +126,19 @@ const discountedProducts = products.map(product => ({
 console.log(discountedProducts);
 console.log("Original first product price:", products[0].price);
 
+
+// FINAL CHALLENGE: Search products by name
+console.log("\nFINAL CHALLENGE: SEARCH PRODUCTS");
+
+const searchProducts = (query) => {
+  return products.filter(product =>
+    product.name.toLowerCase().includes(query.toLowerCase())
+  );
+};
+
+console.log("Search for 'bean':");
+console.log(searchProducts("bean"));
+
+console.log("Search for 'RICE':");
+console.log(searchProducts("RICE"));
+
