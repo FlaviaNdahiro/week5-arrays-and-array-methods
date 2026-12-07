@@ -52,3 +52,30 @@ console.log(expensiveProduct);
 console.log("\n8. ALL RATINGS ABOVE 3.5");
 const goodRatings = products.every(product => product.rating > 3.5);
 console.log(goodRatings);
+
+// QUESTION 9: Total stock of all products
+console.log("\n9. TOTAL STOCK");
+
+const totalStock = products.reduce((sum, product) => {
+  return sum + product.stock;
+}, 0);
+
+console.log(totalStock);
+
+// QUESTION 10: Total value of stock
+console.log("\n10. TOTAL STOCK VALUE");
+
+const totalStockValue = products.reduce((sum, product) => {
+  return sum + product.price * product.stock;
+}, 0);
+
+console.log(totalStockValue, "RWF");
+
+// QUESTION 11: Average rating rounded to 2 decimals
+console.log("\n11. AVERAGE RATING");
+
+const averageRating = products.reduce((sum, product) => {
+  return sum + product.rating;
+}, 0) / products.length;
+
+console.log(averageRating.toFixed(2));
