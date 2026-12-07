@@ -79,3 +79,50 @@ const averageRating = products.reduce((sum, product) => {
 }, 0) / products.length;
 
 console.log(averageRating.toFixed(2));
+
+// QUESTION 12: Sort products by price without changing original array
+console.log("\n12. PRODUCTS SORTED BY PRICE");
+
+const sortedByPrice = products.toSorted((a, b) => a.price - b.price);
+console.log(sortedByPrice);
+
+// QUESTION 13: Count products by category using reduce
+console.log("\n13. PRODUCT COUNT BY CATEGORY");
+
+const countByCategory = products.reduce((counts, product) => {
+  counts[product.category] = (counts[product.category] ?? 0) + 1;
+  return counts;
+}, {});
+
+console.log(countByCategory);
+
+// Modern grouping using Object.groupBy
+const groupedByCategory = Object.groupBy(
+  products,
+  product => product.category
+);
+
+console.log(groupedByCategory);
+
+// QUESTION 14: In-stock vegetables sorted alphabetically
+console.log("\n14. IN-STOCK VEGETABLES");
+
+const inStockVegetableNames = products
+  .filter(product => product.category === "vegetable" && product.stock > 0)
+  .toSorted((a, b) => a.name.localeCompare(b.name))
+  .map(product => product.name)
+  .join(", ");
+
+console.log(inStockVegetableNames);
+
+// QUESTION 15: Apply a 10% discount without changing original prices
+console.log("\n15. DISCOUNTED PRICES");
+
+const discountedProducts = products.map(product => ({
+  ...product,
+  price: Math.round(product.price * 0.9)
+}));
+
+console.log(discountedProducts);
+console.log("Original first product price:", products[0].price);
+
