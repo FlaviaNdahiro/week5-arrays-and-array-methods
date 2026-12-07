@@ -1,0 +1,54 @@
+
+// WEEK 5 - DAY 1
+// Arrays & Array Methods
+// Kigali Market Data
+
+const products = [
+  { id: 1, name: "Avocado", category: "fruit", price: 200, stock: 120, rating: 4.6 },
+  { id: 2, name: "Mango", category: "fruit", price: 300, stock: 0, rating: 4.8 },
+  { id: 3, name: "Irish potato", category: "vegetable", price: 600, stock: 300, rating: 4.1 },
+  { id: 4, name: "Beans", category: "grain", price: 1200, stock: 80, rating: 4.4 },
+  { id: 5, name: "Tomato", category: "vegetable", price: 800, stock: 45, rating: 3.9 },
+  { id: 6, name: "Banana", category: "fruit", price: 150, stock: 200, rating: 4.2 },
+  { id: 7, name: "Rice", category: "grain", price: 1500, stock: 0, rating: 4.0 },
+  { id: 8, name: "Cabbage", category: "vegetable", price: 400, stock: 60, rating: 3.7 },
+];
+
+// QUESTION 1: Print every product name
+console.log("\n1. PRODUCT NAMES");
+products.forEach(product => console.log(product.name));
+
+// QUESTION 2: Uppercase names
+console.log("\n2. UPPERCASE NAMES");
+const uppercaseNames = products.map(product => product.name.toUpperCase());
+console.log(uppercaseNames);
+
+// QUESTION 3: All fruits
+console.log("\n3. ALL FRUITS");
+const fruits = products.filter(product => product.category === "fruit");
+console.log(fruits);
+
+// QUESTION 4: Out of stock
+console.log("\n4. OUT OF STOCK");
+const outOfStock = products.filter(product => product.stock === 0);
+console.log(outOfStock);
+
+// QUESTION 5: Find product with ID 5
+console.log("\n5. PRODUCT WITH ID 5");
+const productFive = products.find(product => product.id === 5);
+console.log(productFive);
+
+// QUESTION 6: Index of Beans
+console.log("\n6. INDEX OF BEANS");
+const beansIndex = products.findIndex(product => product.name === "Beans");
+console.log(beansIndex);
+
+// QUESTION 7: Any product over 1400 RWF?
+console.log("\n7. PRODUCTS OVER 1400 RWF");
+const expensiveProduct = products.some(product => product.price > 1400);
+console.log(expensiveProduct);
+
+// QUESTION 8: All ratings above 3.5?
+console.log("\n8. ALL RATINGS ABOVE 3.5");
+const goodRatings = products.every(product => product.rating > 3.5);
+console.log(goodRatings);
